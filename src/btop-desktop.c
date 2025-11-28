@@ -8,8 +8,13 @@ static void on_terminal_spawn_async(VteTerminal *terminal,
                                     GError *error,
                                     gpointer user_data) {
 
+    // Silence warnings
+    (void)pid;
+    (void)error;
+    (void)user_data;
+
     // Destroy the window when the child exits
-    GtkWindow *window = gtk_widget_get_parent(GTK_WIDGET(terminal));
+    GtkWidget *window = gtk_widget_get_parent(GTK_WIDGET(terminal));
     gtk_window_destroy(GTK_WINDOW(window));
 }
 
@@ -36,6 +41,9 @@ static void spawn_child_process (VteTerminal *terminal) {
 static void activate (GtkApplication *app, gpointer user_data) {
     GtkWidget *window;
     GtkWidget *terminal;
+
+    // Silence warnings
+    (void)user_data;
 
     // Create a new window
     window = gtk_application_window_new (app);
@@ -77,7 +85,7 @@ static void activate (GtkApplication *app, gpointer user_data) {
     };
 
     // Set the foreground and background colors
-    vte_terminal_set_colors (VTE_TERMINAL (terminal), &fgcolor, &bgcolor, &palette, 16);
+    vte_terminal_set_colors (VTE_TERMINAL (terminal), &fgcolor, &bgcolor, palette, 16);
 
     // Disable cursor blink
     vte_terminal_set_cursor_blink_mode (VTE_TERMINAL (terminal), VTE_CURSOR_BLINK_OFF);
